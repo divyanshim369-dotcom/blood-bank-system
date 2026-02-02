@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank & Organ Donation System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        header {
+            text-align: center;
+            background-color: #d32f2f;
+            color: white;
+            padding: 10px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        section {
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #d32f2f;
+            padding-bottom: 5px;
+        }
+        input, select, button, textarea {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: calc(100% - 22px);
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #d32f2f;
+            color: white;
+            cursor: pointer;
+            width: auto;
+        }
+        button:hover {
+            background-color: #b71c1c;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background-color: #f9f9f9;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .alert {
+            color: #d32f2f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Blood Bank & Organ Donation System</h1>
+        <p>Save Lives: Donate Blood or Organs Today</p>
+    </header>
+    <div class="container">
+        <section id="donor-registration">
+            <h2>Donor Registration</h2>
+            <form id="donor-form">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" required>
+                
+                <label for="age">Age:</label>
+                <input type="number" id="age" min="18" required>
+                
+                <label for="blood-type">Blood Type:</label>
+                <select id="blood-type" required>
+                    <option value="">Select</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+                
+                <label for="organ-donation">Willing to Donate Organs? (Optional)</label>
+                <select id="organ-donation">
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                </select>
+                
+                <label for="contact">Contact Info:</label>
+                <input type="text" id="contact" placeholder="Phone or Email" required>
+                
+                <button type="submit">Register as Donor</button>
+            </form>
+            <p id="registration-message"></p>
+        </section>
+
+        <section id="blood-request">
+            <h2>Blood Donation Request</h2>
+            <form id="blood-request-form">
+                <label for="request-blood-type">Required Blood Type:</label>
+                <select id="request-blood-type" required>
+                    <option value="">Select</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+                
+                <label for="units">Units Needed:</label>
+                <input type="number" id="units" min="1" required>
+                
+                <label for="urgency">Urgency:</label>
+                <select id="urgency" required>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+                
+                <label for="requester-contact">Requester Contact:</label>
+                <input type="text" id="requester-contact" required>
+                
+                <button type="submit">Submit Request</button>
+            </form>
+            <p id="request-message"></p>
+        </section>
+
+        <section id="organ-info">
+            <h2>Organ Donation Information</h2>
+            <p>Organ donation can save lives. Register your willingness above or learn more:</p>
+            <ul>
+                <li><strong>Heart:</strong> Donated after brain death.</li>
+                <li><strong>Kidneys:</strong> One can be donated while alive.</li>
+                <li><strong>Liver:</strong> Part can be donated.</li>
+                <li><strong>Lungs:</strong> Donated after brain death.</li>
+                <li><strong>Pancreas:</strong> Often with kidneys.</li>
+            </ul>
+            <p>For more info, visit <a href="https://www.organdonor.gov/" target="_blank">Donate Life America</a>.</p>
+        </section>
+
+        <section id="search-donors">
+            <h2>Search Donors</h2>
+            <label for="search-blood-type">Blood Type:</label>
+            <select id="search-blood-type">
+                <option value="">All</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+            </select>
+            <button onclick="searchDonors()">Search</button>
+            <table id="donor-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Blood Type</th>
+                        <th>Organ Donor</th>
+                        <th>Contact</th>
+                    </tr>
+                </thead>
+                <tbody id="donor-results">
+                    <!-- Results will be populated here -->
+                </tbody>
+            </table>
+        </section>
+
+        <section id="requests-list">
+            <h2>Current Blood Requests</h2>
+            <button onclick="loadRequests()">Load Requests</button>
+            <table id="request-table">
+                <thead>
+                    <tr>
+                        <th>Blood Type</th>
+                        <th>Units</th>
+                        <th>Urgency</th>
+                        <th>Contact</th>
+                    </tr>
+                </thead>
+                <tbody id="request-results">
+                    <!-- Requests will be populated here -->
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script>
+        // Load data from localStorage
+        let donors = JSON.parse(localStorage.getItem('donors')) || [];
+        let requests = JSON.parse(localStorage.getItem('requests')) || [];
+
+        // Donor Registration
+        document.getElementById('donor-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+            const bloodType = document.getElementById('blood-type').value;
+            const organDonation = document.getElementById('organ-donation').value;
+            const contact = document.getElementById('contact').value;
+
+            if (age < 18) {
+                document.getElementById('registration-message').innerHTML = '<span class="alert">Must be 18 or older to donate.</span>';
+                return;
+            }
+
+            donors.push({ name, age, bloodType, organDonation, contact });
+            localStorage.setItem('donors', JSON.stringify(donors));
+            document.getElementById('registration-message').textContent = 'Registration successful!';
+            this.reset();
+        });
+
+        // Blood Request Submission
+        document.getElementById('blood-request-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const bloodType = document.getElementById('request-blood-type').value;
+            const units = document.getElementById('units').value;
+            const urgency = document.getElementById('urgency').value;
+            const contact = document.getElementById('requester-contact').value;
+
+            requests.push({ bloodType, units, urgency, contact });
+            localStorage.setItem('requests', JSON.stringify(requests));
+            document.getElementById('request-message').textContent = 'Request submitted!';
+            this.reset();
+        });
+
+        // Search Donors
+        function searchDonors() {
+            const searchType = document.getElementById('search-blood-type').value;
+            const results = searchType ? donors.filter(d => d.bloodType === searchType) : donors;
+            const tbody = document.getElementById('donor-results');
+            tbody.innerHTML = '';
+            results.forEach(donor => {
+                const row = `<tr>
+                    <td>${donor.name}</td>
+                    <td>${donor.age}</td>
+                    <td>${donor.bloodType}</td>
+                    <td>${donor.organDonation === 'yes' ? 'Yes' : 'No'}</td>
+                    <td>${donor.contact}</td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Load Requests
+        function loadRequests() {
+            const tbody = document.getElementById('request-results');
+            tbody.innerHTML = '';
+            requests.forEach(req => {
+                const row = `<tr>
+                    <td>${req.bloodType}</td>
+                    <td>${req.units}</td>
+                    <td>${req.urgency}</td>
+                    <td>${req.contact}</td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+    </script>
+</body>
+</html>
